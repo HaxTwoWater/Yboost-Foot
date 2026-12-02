@@ -21,7 +21,7 @@ def main() -> None:
     missing_mapping_columns = required_mapping_columns - set(former_names.columns)
     if missing_mapping_columns:
         raise ValueError(
-            f"former_names.csv manque les colonnes: {sorted(missing_mapping_columns)}"
+            f"former_names.csv is missing columns: {sorted(missing_mapping_columns)}"
         )
 
     name_mapping = dict(zip(former_names["former"], former_names["current"]))
@@ -30,13 +30,13 @@ def main() -> None:
     for filename, name_columns in CSV_NAME_COLUMNS.items():
         input_path = DATA_DIR / filename
         if not input_path.exists():
-            raise FileNotFoundError(f"Fichier introuvable: {input_path}")
+            raise FileNotFoundError(f"File not found: {input_path}")
 
         dataframe = pd.read_csv(input_path)
         missing_name_columns = set(name_columns) - set(dataframe.columns)
         if missing_name_columns:
             raise ValueError(
-                f"{filename} manque les colonnes: {sorted(missing_name_columns)}"
+                f"{filename} is missing columns: {sorted(missing_name_columns)}"
             )
 
         changed_values = 0
@@ -49,11 +49,11 @@ def main() -> None:
         output_path = OUTPUT_DIR / filename
         dataframe.to_csv(output_path, index=False)
         print(
-            f"{filename}: {changed_values} valeurs remplacées. "
-            f"Sauvegardé dans {output_path}."
+            f"{filename}: replaced {changed_values} values. "
+            f"Saved to {output_path}."
         )
 
-    print(f"{len(name_mapping)} anciens noms chargés depuis former_names.csv.")
+    print(f"Loaded {len(name_mapping)} former names from former_names.csv.")
 
 
 if __name__ == "__main__":
